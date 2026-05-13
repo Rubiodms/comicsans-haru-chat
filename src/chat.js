@@ -1,16 +1,17 @@
-
-export function initChat() {
-    const form = document.getElementById('chat-form');
-    const input = document.getElementById('chat-input');
-    const messagesContainer = document.getElementById('chat-messages');
-
-    // 1. El "Estado": Aquí guardaremos la memoria de la conversación 
+ // 1. El "Estado": Aquí guardaremos la memoria de la conversación 
     let chatHistory = [
         {
             role: "model",
             parts: [{ text: "¡Hola! Soy Haru Urara. ¿En qué puedo ayudarte hoy? ✿" }]
         }
     ];
+
+
+
+export function initChat() {
+    const form = document.getElementById('chat-form');
+    const input = document.getElementById('chat-input');
+    const messagesContainer = document.getElementById('chat-messages');
 
     // 2. Función para pintar los mensajes en el HTML 
     const renderMessages = () => {
@@ -28,6 +29,8 @@ export function initChat() {
 
         messagesContainer.scrollTop = messagesContainer.scrollHeight;
     };
+
+    renderMessages();
 
     // 4. Escuchar cuando el usuario envía un mensaje 
     form.addEventListener('submit', (e) => {
