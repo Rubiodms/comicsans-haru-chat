@@ -21,8 +21,7 @@
 .chat-container {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  min-height: inherit;       /* hereda el min-height de #app */
+  height: calc(100dvh - 11rem);
   background: var(--color-bg);
   overflow: hidden;
 }
