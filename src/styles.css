@@ -1,0 +1,164 @@
+/* =============================================
+   RESET
+   ============================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+body { min-height: 100dvh; -webkit-font-smoothing: antialiased; }
+img, picture, video, svg { display: block; max-width: 100%; }
+a { text-decoration: none; }
+ul, ol { list-style: none; }
+
+/* =============================================
+   TOKENS
+   ============================================= */
+:root {
+  --color-bg:           #f5f4f0;
+  --color-text:         #1a1916;
+  --color-text-muted:   #8a887f;
+  --color-border:       #e2e0d9;
+  --color-accent:       #c0392b;
+  --color-accent-hover: #96281b;
+  --color-nav-bg:       #1a1916;
+  --color-nav-text:     #e8e6df;
+  --color-focus:        #4a90d9;
+
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+
+  --tap: 3rem; /* 48px — área táctil mínima */
+  --transition: 200ms ease;
+}
+
+/* =============================================
+   BASE
+   ============================================= */
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.5;
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+header {
+  background: var(--color-nav-bg);
+  color: #fff;
+  text-align: center;
+  padding: var(--space-4) var(--space-6);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* =============================================
+   NAV
+   ============================================= */
+nav {
+  background: var(--color-nav-bg);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  justify-content: center;   /* centrado horizontal */
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-4);
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding-inline: var(--space-4);
+  color: var(--color-nav-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  position: relative;
+  transition: color var(--transition);
+}
+
+/* Indicador activo / hover */
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0.6rem;
+  left: var(--space-4);
+  right: var(--space-4);
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+
+nav a:hover              { color: #fff; }
+nav a:hover::after       { transform: scaleX(1); }
+nav a:active             { color: var(--color-accent); }
+nav a[aria-current="page"]        { color: #fff; }
+nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+nav a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+  border-radius: 2px;
+}
+
+/* =============================================
+   MAIN
+   ============================================= */
+#app {
+  flex: 1;                 /* empuja el footer hacia abajo */
+  min-height: 60dvh;       /* nunca colapsa aunque esté vacío */
+  padding: var(--space-8) var(--space-6);
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+footer {
+  background: var(--color-nav-bg);
+  border-top: 3px solid var(--color-accent);
+  padding: var(--space-6);
+  text-align: center;
+}
+
+footer p {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* =============================================
+   RESPONSIVE — TABLET (768px+)
+   ============================================= */
+@media (min-width: 48em) {
+  header { font-size: 1.5rem; padding: var(--space-6); }
+  nav a  { font-size: 1rem; padding-inline: var(--space-6); }
+  #app   { padding: var(--space-8); }
+}
+
+/* =============================================
+   RESPONSIVE — DESKTOP (1024px+)
+   ============================================= */
+@media (min-width: 64em) {
+  header { font-size: 1.75rem; }
+  nav a  { padding-inline: var(--space-8); }
+  #app   { max-width: 75rem; margin-inline: auto; width: 100%; }
+}
+
+/* =============================================
+   ACCESIBILIDAD
+   ============================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration:  0.01ms !important;
+  }
+}
