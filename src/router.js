@@ -6,6 +6,7 @@ import { renderNotFound } from './views/notFound.js';
 
 // Tabla de rutas
 const routes = { 
+  '/src/index.html': renderHome, 
   '/': renderHome,
   '/chat': renderChat,
   '/about': renderAbout,
