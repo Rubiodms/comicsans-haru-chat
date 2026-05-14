@@ -1,0 +1,213 @@
+/* =============================================
+   VIEWS — Home & About
+   Depende de las variables definidas en styles.css
+   ============================================= */
+
+/* =============================================
+   SHARED — quitar padding del #app en vistas
+   de contenido completo (el view lo maneja)
+   ============================================= */
+.view-home,
+.view-about {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-6);
+  max-width: 40rem;
+  margin-inline: auto;
+  width: 100%;
+}
+
+/* =============================================
+   BOTÓN PRIMARIO (compartido)
+   ============================================= */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding-inline: var(--space-6);
+  background: var(--color-accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 2rem;
+  border: none;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background var(--transition), transform 150ms ease;
+  text-decoration: none;
+}
+
+.btn-primary:hover  { background: var(--color-accent-hover); }
+.btn-primary:active { transform: scale(0.96); }
+.btn-primary:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* =============================================
+   HOME — HERO
+   ============================================= */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero__title {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.hero__desc {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  max-width: 36rem;
+}
+
+/* =============================================
+   HOME — CHARACTER CARD
+   ============================================= */
+.character-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: #fde8ec;
+  border-radius: 1rem;
+  border: 1px solid rgba(192, 57, 43, 0.1);
+}
+
+.character-card__tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9b4a56;
+}
+
+.character-card__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #3d1f27;
+  line-height: 1.2;
+}
+
+.character-card__desc {
+  font-size: 0.95rem;
+  color: #5c3a42;
+  line-height: 1.65;
+}
+
+/* =============================================
+   ABOUT — CONTENT
+   ============================================= */
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.about-content__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.about-content__text {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+/* =============================================
+   ABOUT — LIST
+   ============================================= */
+.about-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.about-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+.about-list__item strong { display: inline; }
+
+.about-list__icon {
+  color: #c08090;
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+  flex-shrink: 0;
+}
+
+/* =============================================
+   ABOUT — FIGURE / IMAGEN
+   ============================================= */
+.about-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.about-figure__img {
+  width: 100%;
+  max-width: 18rem;
+  height: auto;
+  border-radius: 1rem;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+}
+
+.about-figure__caption {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* =============================================
+   TABLET (768px+)
+   ============================================= */
+@media (min-width: 48em) {
+  .view-home,
+  .view-about       { padding: var(--space-8); gap: var(--space-8); }
+
+  .hero__title      { font-size: 2.5rem; }
+  .about-content__title { font-size: 2rem; }
+
+  .view-about {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: var(--space-8);
+    max-width: 52rem;
+  }
+
+  .about-figure__img { max-width: 14rem; }
+}
+
+/* =============================================
+   DESKTOP (1024px+)
+   ============================================= */
+@media (min-width: 64em) {
+  .hero__title      { font-size: 3rem; }
+  .about-figure__img { max-width: 18rem; }
+}
