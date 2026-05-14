@@ -1,10 +1,39 @@
- // 1. El "Estado": Aquí guardaremos la memoria de la conversación 
-    let chatHistory = [
-        {
-            role: "model",
-            parts: [{ text: "¡Hola! Soy Haru Urara. ¿En qué puedo ayudarte hoy? ✿" }]
-        }
-    ];
+// 1. El "Estado": Aquí guardaremos la memoria de la conversación 
+let chatHistory = [
+    {
+        role: "model",
+        parts: [{ text: "¡Hola! Soy Haru Urara. ¿En qué puedo ayudarte hoy? ✿" }]
+    }
+];
+
+
+async function sendMessageToAI(history) {
+  try {
+    const response = await fetch('/api/function', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        messages: history
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+    return data.error || "Ocurrió un error inesperado";
+    }
+
+    return data.text;
+
+  } catch (error) {
+    console.error("Error al llamar a la función:", error);
+
+    return "¡Oh no! Hubo un problema en la pista, ¡pero no me rendiré! Inténtalo de nuevo. ✨";
+  }
+}
+
 
 
 
@@ -33,7 +62,7 @@ export function initChat() {
     renderMessages();
 
     // 4. Escuchar cuando el usuario envía un mensaje 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const text = input.value.trim();
         
@@ -43,14 +72,14 @@ export function initChat() {
             input.value = ''; // Limpiar input
             renderMessages();
             
-            // Simular respuesta de Haru Urara (esto lo cambiaremos por la IA luego) 
-            setTimeout(() => {
-                chatHistory.push({ 
-                    role: "model", 
-                    parts: [{ text: "¡Increíble! ¡Daré lo mejor de mí en la siguiente carrera! ✨" }] 
-                });
-                renderMessages();
-            }, 1000);
+            const aiResponse = await sendMessageToAI(chatHistory);
+
+            chatHistory.push({
+                role: "model",
+                parts: [{ text: aiResponse }]
+            });
+
+            renderMessages();
         }
     });
 }
