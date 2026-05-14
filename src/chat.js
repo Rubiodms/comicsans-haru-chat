@@ -34,6 +34,20 @@ async function sendMessageToAI(history) {
   }
 }
 
+//estados de carga de haru urara
+
+function createTypingIndicator() {
+    return `
+        <div class="chat-message character-message" id="typing-indicator">
+            <div class="chat-message__body">
+                <p class="chat-message__text">
+                    Haru Urara está pensando... ✨
+                </p>
+            </div>
+        </div>
+    `;
+}
+
 
 
 
@@ -67,18 +81,45 @@ export function initChat() {
         const text = input.value.trim();
         
         if (text) {
-            // Agregar mensaje del usuario al estado 
-            chatHistory.push({ role: "user", parts: [{ text: text }] });
-            input.value = ''; // Limpiar input
+
+            // Agregar mensaje del usuario al estado
+            chatHistory.push({
+                role: "user",
+                parts: [{ text: text }]
+            });
+
+            // Limpiar input
+            input.value = '';
+
+            // Renderizar mensajes actuales
             renderMessages();
-            
+
+            // Mostrar indicador de escritura
+            messagesContainer.insertAdjacentHTML(
+                'beforeend',
+                createTypingIndicator()
+            );
+
+            // Scroll automático
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            // Esperar respuesta de la IA
             const aiResponse = await sendMessageToAI(chatHistory);
 
+            // Eliminar indicador
+            const typingIndicator = document.getElementById('typing-indicator');
+
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+
+            // Agregar respuesta de Haru
             chatHistory.push({
                 role: "model",
                 parts: [{ text: aiResponse }]
             });
 
+            // Renderizar nuevamente
             renderMessages();
         }
     });
